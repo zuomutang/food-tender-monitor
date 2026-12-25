@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}登录 · 食材招标监测{% endblock %}
+{% block body %}
+<main class="login-page">
+  <section class="login-panel">
+    <div class="login-brand"><span class="brand-mark">采</span><span>平顶山食材招标监测</span></div>
+    <p class="login-lead">每天自动整理平顶山全区域食材采购机会。</p>
+    <form method="post" class="login-form">
+      <label for="password">管理员密码</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+      <button class="button primary" type="submit">登录后台</button>
+    </form>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<p class="flash {{ category }}">{{ message }}</p>{% endfor %}
+    {% endwith %}
+    <p class="login-note">初始密码会在服务首次启动时显示在运行窗口中。</p>
+  </section>
+</main>
+{% endblock %}

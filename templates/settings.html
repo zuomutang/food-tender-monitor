@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}系统设置 · 食材招标监测{% endblock %}
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">采</span><span>平顶山<br>食材招标</span></a>
+    <nav><a class="nav-item" href="/desk">读标工作台</a>
+      <a class="nav-item" href="{{ url_for('index') }}">商机列表</a>
+      <a class="nav-item" href="{{ url_for('index') }}#activity">采集记录</a>
+      <a class="nav-item active" href="{{ url_for('settings_page') }}">系统设置</a>
+    </nav>
+    <div class="sidebar-foot"><span class="status-dot"></span><span>食材招标 · 4.1</span><a href="{{ url_for('logout') }}">退出登录</a></div>
+  </aside>
+  <main class="main settings-main">
+    <header class="page-head"><div><p class="eyebrow">系统设置</p><h1>提醒与采集规则</h1><p class="page-desc">配置企业微信群机器人、每日更新时间和食材关键词。</p></div><a class="button secondary" href="{{ url_for('index') }}">返回商机列表</a></header>
+
+    <form id="settings-form" class="settings-form">
+      <section class="settings-block">
+        <div class="settings-title"><h2>公告回查</h2><p>河南省级、市县级和中国政府采购网分开读取，每个栏目最多 5 页。全国招标采购公共服务平台按关键词查首页。</p></div>
+        <label class="field"><span>政府采购列表回查范围</span><select id="lookback"><option value="3">近 3 天</option><option value="7" selected>近 7 天</option><option value="14">近 14 天</option><option value="30">近 30 天</option></select></label>
+        <label class="switch-row"><span>从政府采购详情补查首个同站 PDF 的前 6 页</span><input type="checkbox" id="pdf_enabled"><i></i></label>
+      </section>
+      <section class="settings-block">
+        <div class="settings-title"><h2>邮件简报</h2><p>每轮结束后发送一封汇总，包含新增项目和渠道异常。账号、授权码保存在本机数据库中，备份请保密。</p></div>
+        <label class="switch-row"><span>启用邮件通知</span><input type="checkbox" id="mail_enabled"><i></i></label>
+        <label class="field"><span>发件邮箱</span><input id="EMAIL_USER" type="email"></label>
+        <label class="field"><span>邮箱专用授权码</span><input id="EMAIL_PASS" type="password" autocomplete="new-password" placeholder="请勿使用邮箱登录密码"></label>
+        <label class="field"><span>发信服务器</span><input id="SMTP_SERVER" placeholder="smtp.qq.com"></label>
+        <label class="field"><span>加密端口</span><select id="SMTP_PORT"><option>465</option><option>587</option></select></label>
+        <label class="field"><span>收件邮箱</span><input id="EMAIL_TO" type="email"></label>
+      </section>
+      <section class="settings-block">
+        <div class="settings-title"><h2>企业微信群提醒</h2><p>所有筛选后的信息统一发送到一个群，群成员均可查看。</p></div>
+        <label class="field"><span>群机器人地址</span><input id="wecom-webhook" type="url" placeholder="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=…" autocomplete="off"></label>
+        <label class="switch-row"><span><strong>启用自动提醒</strong><small>采集到新的食材相关信息后发送到群里</small></span><input id="notify-enabled" type="checkbox"><i></i></label>
+        <p class="field-help">机器人地址相当于发送密码，只保存在本机数据库中，不会显示在网页前端。</p>
+      </section>
+
+      <section class="settings-block">
+        <div class="settings-title"><h2>自动采集</h2><p>每天按设定时间读取官方采购平台。</p></div>
+        <label class="switch-row"><span><strong>开启每日自动更新</strong><small>电脑或服务器需要保持开机，并运行本软件</small></span><input id="auto-collect-enabled" type="checkbox" checked><i></i></label>
+        <label class="field"><span>每日采集时间</span><input id="collect-times" value="08:30,17:00" placeholder="08:30,17:00"></label>
+        <p class="field-help">多个时间用英文逗号分隔。首次启动软件时也会自动采集一次。</p>
+      </section>
+
+      <section class="settings-block">
+        <div class="settings-title"><h2>食材关键词</h2><p>命中任一关键词才进入商机台账；每行一个词。</p></div>
+        <label class="field"><span>关注关键词</span><textarea id="keywords" rows="8"></textarea></label>
+        <label class="field"><span>排除关键词</span><textarea id="exclude-keywords" rows="6"></textarea></label>
+        <p class="field-help">强食材词（如食材、食堂、粮油、蔬菜）优先保留；普通词遇到工程、设备、物业等排除词时不纳入。</p>
+      </section>
+
+      <section class="settings-block">
+        <div class="settings-title"><h2>后台密码</h2><p>修改后请妥善保管，避免把管理密码发到企业微信群。</p></div>
+        <label class="field"><span>新密码（留空则不修改）</span><input id="new-password" type="password" minlength="6" autocomplete="new-password"></label>
+      </section>
+      <div class="settings-actions"><span id="settings-message" class="save-message"></span><button class="button primary" type="submit">保存设置</button></div>
+    </form>
+  </main>
+</div>
+{% endblock %}

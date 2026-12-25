@@ -1,0 +1,12 @@
+.venv/
+.local/
+data/
+__pycache__/
+*.pyc
+runtime/
+.env*
+*.db*
+*.zip
+smoke/
+packages/
+*.log

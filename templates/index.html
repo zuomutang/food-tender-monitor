@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">采</span><span>平顶山<br>食材招标</span></a>
+    <nav><a class="nav-item" href="/desk">读标工作台</a>
+      <a class="nav-item active" href="#opportunities">商机列表</a>
+      <a class="nav-item" href="#activity">采集记录</a>
+      <a class="nav-item" href="{{ url_for('settings_page') }}">系统设置</a>
+    </nav>
+    <div class="sidebar-foot">
+      <span class="status-dot"></span>
+      <span>平顶山及周边 · 多源监测</span>
+      <a href="{{ url_for('logout') }}">退出登录</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="page-head">
+      <div>
+        <p class="eyebrow">食材招标 4.1 · 食材采购商机台账</p>
+        <h1>今天有哪些新机会</h1>
+        <p class="page-desc">覆盖机关、事业单位、医院、学校及企业。按采购内容、配送区域和供应品类排序。优先级只用于安排核对顺序。</p>
+      </div>
+      <div class="head-actions">
+        <a class="button secondary" href="{{ url_for('export_csv') }}">导出台账</a>
+        <button class="button primary" id="collect-now">立即采集</button>
+      </div>
+    </header>
+    <div id="health-line" role="status" style="padding:14px 18px;color:#174c42;background:#e7f4ef;border-radius:12px;margin-bottom:18px">等待首次采集记录</div>
+
+    <section class="stats-strip" aria-label="商机统计">
+      <div><span class="stat-value" id="stat-today">0</span><span class="stat-label">今日发布</span></div>
+      <div><span class="stat-value" id="stat-total">0</span><span class="stat-label">食材相关总数</span></div>
+      <div><span class="stat-value" id="stat-unnotified">0</span><span class="stat-label">未发群提醒</span></div>
+      <div><span class="stat-value" id="stat-following">0</span><span class="stat-label">跟进中</span></div>
+    </section>
+
+    <section class="content-section" id="opportunities">
+      <div class="section-head">
+        <div><h2>招标与采购信息</h2><p id="result-count">正在读取数据…</p></div>
+        <select id="sort" aria-label="排序"><option value="time">最近发布</option><option value="rank">优先跟进</option></select>
+      </div>
+      <div class="filters">
+        <input type="search" id="filter-q" placeholder="搜索项目、采购人或内容">
+        <select id="filter-region"><option value="">全部区域</option><option>新华区</option><option>卫东区</option><option>湛河区</option><option>石龙区</option><option>宝丰县</option><option>叶县</option><option>鲁山县</option><option>郏县</option><option>汝州市</option><option>舞钢市</option><option>禹州市</option><option>襄城县</option><option>临颍县</option><option>舞阳县</option><option>方城县</option><option>南召县</option><option>汝阳县</option><option>伊川县</option><option>西平县</option><option>遂平县</option><option>平顶山市本级</option><option>平顶山市（区县待识别）</option></select>
+        <select id="filter-category"><option value="">全部类型</option><option>采购公告</option><option>招标公告</option><option>竞争性磋商</option><option>竞争性谈判</option><option>询价公告</option><option>采购意向</option><option>变更公告</option><option>结果公告</option><option>废标终止</option></select>
+        <select id="unit" aria-label="采购单位类型"><option value="">全部单位</option><option>机关单位</option><option>事业单位</option><option>医疗卫生</option><option>养老福利</option><option>公安消防及监所</option><option>学校教育</option><option>企业厂矿</option><option>其他或待识别</option></select>
+        <select id="filter-status"><option value="">全部状态</option><option>待查看</option><option>待跟进</option><option>已跟进</option><option>已报名</option><option>已投标</option><option>已放弃</option></select>
+      </div>
+      <div class="table-wrap">
+        <table class="tender-table">
+          <thead><tr><th>项目</th><th>区域 / 类型</th><th>采购人</th><th>发布时间</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody id="items-body"></tbody>
+        </table>
+        <div class="empty-state" id="empty-state" hidden>暂无符合条件的招标信息。可以点击“立即采集”更新。</div>
+      </div>
+      <div class="pagination"><button class="button secondary" id="prev-page">上一页</button><span id="page-info">第 1 页</span><button class="button secondary" id="next-page">下一页</button></div>
+    </section>
+
+    <section class="content-section" id="activity">
+      <div class="section-head"><div><h2>采集记录</h2><p>检查自动更新是否正常，发现渠道异常会在这里显示。</p></div></div>
+      <div class="run-list" id="run-list"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+{% endblock %}
+{% block scripts %}
+<script>
+window.APP_CONFIG = { csrfSafe: true };
+</script>
+{% endblock %}

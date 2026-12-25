@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}读标工作台 · 食材招标{% endblock %}
+{% block body %}
+<div class="app-shell">
+<aside class="sidebar">
+<a class="brand" href="/"><span class="brand-mark">采</span>食材招标</a>
+<nav><a class="nav-item" href="/">商机列表</a><a class="nav-item active" href="/desk">读标工作台</a><a class="nav-item" href="/settings">系统设置</a></nav>
+<div class="sidebar-foot">本机分析 · V4.1</div></aside>
+<main class="main">
+<header class="page-head"><div><p class="eyebrow">食材招标 4.1 / 投标准备</p><h1>读标工作台</h1><p class="page-desc">先核实时间，再对照证件和配送要求。点击原文摘录可展开查看。</p></div><a class="button secondary" href="/">返回商机</a></header>
+<div class="desk-grid">
+<section>
+<form class="settings-block" id="reader">
+<div class="settings-title"><h2>核对招标文件</h2><p>上传文字版 PDF、DOCX 或 TXT，文件小于 16 MB。上传的原件不保存。</p></div>
+<label class="field"><input type="file" name="file" accept=".pdf,.docx,.txt"></label>
+<label class="field"><span>或粘贴公告正文</span><textarea name="body" rows="5" placeholder="粘贴完整公告，建议包含获取文件、投标截止、资格条件和评分细则。"></textarea></label>
+{% if model %}<label><input type="checkbox" name="ai" value="yes"> 同时提交节选给本机 Ollama · {{ model }}</label>{% else %}<p class="field-help">当前使用规则提取。配置本机模型后可选 AI 解读。</p>{% endif %}
+<div class="desk-actions"><button class="button primary">开始读标</button><button type="button" id="demo" class="button secondary">试用示例</button><button class="button secondary" type="button" onclick="window.print()">打印报告</button></div>
+</form>
+<div id="report" aria-live="polite"></div>
+</section>
+<section class="settings-block" id="profile">
+<div class="settings-title"><h2>企业资料</h2><p>保存后用于证件比对和首页排序。只登记名称与日期，无需上传证件。</p></div>
+<form id="company">
+{% for k,l,ph in [('company','公司名称','填写公司全称'),('areas','配送区域','叶县、宝丰县、湛河区'),('goods','供应品类','食材、蔬菜、粮油、肉类')] %}
+<label class="field"><span>{{l}}</span><input name="{{k}}" value="{{profile.get(k,'')}}" placeholder="{{ph}}"></label>
+{% endfor %}
+<strong>已有材料及到期日</strong><p class="field-help">日期可留空。删除条目后需保存。</p>
+<datalist id="doc-options">{% for k in checks %}<option value="{{k}}">{% endfor %}</datalist>
+<div id="docs"></div>
+<div class="desk-actions"><button type="button" class="button secondary" id="add">＋ 添加材料</button><button class="button primary">保存资料</button></div>
+<p id="saved" role="status"></p>
+</form>
+</section>
+</div>
+</main></div>
+{% endblock %}
+{% block scripts %}
+<script id="existing" type="application/json">{{profile.get('docs',{})|tojson}}</script>
+<script src="/static/desk.js?v=4"></script>
+{% endblock %}
