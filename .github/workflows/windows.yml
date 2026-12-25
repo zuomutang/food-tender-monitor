@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: '3.12'
           architecture: x64
-      - run: python -m pip install --only-binary=:all: --target packages -r requirements.txt
+      - run: 'python -m pip install --only-binary=:all: --target packages -r requirements.txt'
       - run: python build_windows.py
       - working-directory: smoke
         run: .\runtime\python.exe -B -m unittest test_v3 test_v4 test_v41
